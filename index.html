@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazorcas J&M - La Receta Secreta</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #fffaf0;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg,#ff9800,#ff5722);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* NAV */
+nav {
+    background: #222;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+/* SECCIONES */
+section {
+    padding: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* MENU */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+button {
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* CARRITO */
+.carrito {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background: white;
+    box-shadow: -5px 0 10px rgba(0,0,0,0.2);
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.carrito h3 {
+    text-align: center;
+}
+
+.item {
+    margin: 10px 0;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+/* BOTON WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* GALERIA */
+.galeria img {
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🌽 Mazorcas J&M</h1>
+    <p>La Receta Secreta 🤫🔥</p>
+</header>
+
+<nav>
+    <a href="#menu">Menú</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="menu">
+<h2>🍽️ Menú</h2>
+
+<div class="menu">
+
+<div class="card">
+<h3>Mazorca Clásica</h3>
+<p>$5.000</p>
+<button onclick="agregar('Mazorca Clásica',5000)">Agregar</button>
+</div>
+
+<div class="card">
+<h3>Mazorca con Queso</h3>
+<p>$7.000</p>
+<button onclick="agregar('Mazorca con Queso',7000)">Agregar</button>
+</div>
+
+<div class="card">
+<h3>Mazorca Especial</h3>
+<p>$10.000</p>
+<button onclick="agregar('Mazorca Especial',10000)">Agregar</button>
+</div>
+
+<div class="card">
+<h3>Bebidas</h3>
+<p>$3.000</p>
+<button onclick="agregar('Bebida',3000)">Agregar</button>
+</div>
+
+</div>
+</section>
+
+<section class="galeria">
+<h2>📸 Galería</h2>
+<img src="https://via.placeholder.com/400">
+<img src="https://via.placeholder.com/400">
+</section>
+
+<section id="contacto">
+<h2>📍 Contacto</h2>
+<p><b>Dirección:</b> Bogotá, Colombia</p>
+<p><b>Correo:</b> mazorcasjm@gmail.com</p>
+</section>
+
+<!-- CARRITO -->
+<div class="carrito">
+<h3>🛒 Pedido</h3>
+<div id="lista"></div>
+<h4>Total: $<span id="total">0</span></h4>
+
+<button onclick="enviar()">📲 Pedir por WhatsApp</button>
+</div>
+
+<!-- BOTON FLOTANTE -->
+<a class="whatsapp" href="https://wa.me/573000000000" target="_blank">💬</a>
+
+<footer>
+<p>© 2026 Mazorcas J&M</p>
+</footer>
+
+<script>
+let total = 0;
+let pedido = [];
+
+function agregar(nombre, precio){
+    pedido.push(nombre + " - $" + precio);
+    total += precio;
+
+    mostrar();
+}
+
+function mostrar(){
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    pedido.forEach(p=>{
+        lista.innerHTML += "<div class='item'>" + p + "</div>";
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function enviar(){
+    let mensaje = "Hola, quiero pedir:%0A";
+    
+    pedido.forEach(p=>{
+        mensaje += "- " + p + "%0A";
+    });
+
+    mensaje += "Total: $" + total;
+
+    window.open("https://wa.me/573000000000?text=" + mensaje);
+}
+</script>
+
+</body>
+</html>
